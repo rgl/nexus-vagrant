@@ -66,9 +66,8 @@ export NPM_USER=alice.doe
 export NPM_PASS=password
 export NPM_EMAIL=alice.doe@example.com
 export NPM_REGISTRY=https://$nexus_domain/repository/npm-hosted/
-npm install npm-registry-client@8.6.0
-npm_auth_token=$(NODE_PATH=$PWD/node_modules node /vagrant/provision/npm-login.js 2>/dev/null)
-npm set //$nexus_domain/repository/npm-hosted/:_authToken $npm_auth_token
+npm_auth="$(echo -n "$NPM_USER:$NPM_PASS" | base64)"
+npm set //$nexus_domain/repository/npm-hosted/:_auth $npm_auth
 
 # publish.
 # NB instead of using the token from the npm configuration you can
