@@ -3,7 +3,7 @@ set -euxo pipefail
 
 # see https://github.com/anchore/syft/releases
 # renovate: datasource=github-releases depName=anchore/syft
-version='1.51.1'
+version='1.57.2'
 
 # download and install.
 syft_url="https://github.com/anchore/syft/releases/download/v${version}/syft_${version}_linux_amd64.tar.gz"
