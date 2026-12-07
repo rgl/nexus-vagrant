@@ -22,7 +22,7 @@ mkdir -p tmp/use-oci-repository && cd tmp/use-oci-repository
 
 # see https://github.com/golang/go/tags
 # renovate: datasource=github-tags depName=golang/go extractVersion=go(?<version>.+)
-go_version='1.27.1'
+go_version='1.27.4'
 
 cat >main.go <<'EOF'
 package main
