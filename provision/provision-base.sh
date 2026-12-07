@@ -99,34 +99,26 @@ popd
 # install and configure nginx to proxy to nexus.
 # see https://help.sonatype.com/en/run-behind-a-reverse-proxy.html
 apt-get install -y --no-install-recommends nginx
-wget -qO /etc/ssl/certs/dhparam.pem https://ssl-config.mozilla.org/ffdhe2048.txt
 sed -i -E 's/^(\s*)((ssl_protocols|ssl_ciphers|ssl_prefer_server_ciphers)\s)/\1# \2/' /etc/nginx/nginx.conf
 cat >/etc/nginx/conf.d/local.conf <<EOF
-# NB this is based on the mozilla intermediate configuration.
-# see https://ssl-config.mozilla.org/#server=nginx&version=1.18.0&config=intermediate&openssl=3.0.2&guideline=5.7
+# NB this is based on the tlsref intermediate configuration.
+# NB we cannot use the modern configuration because powershell 5.1 powershellget does not support tls 1.3; only 1.2.
+# see https://configurator.tlsref.org/#server=nginx&version=1.28.3&config=intermediate&openssl=3.5.5&hsts&guideline=6.0
 # see https://packages.ubuntu.com/resolute/nginx
 # see https://packages.ubuntu.com/resolute/openssl
 ssl_protocols TLSv1.2 TLSv1.3;
-ssl_ecdh_curve X25519:prime256v1:secp384r1;
-ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384:DHE-RSA-CHACHA20-POLY1305;
+ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1:secp384r1;
+ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305;
 ssl_prefer_server_ciphers off;
 ssl_session_cache shared:SSL:10m; # about 40000 sessions.
 ssl_session_timeout 1d;
-ssl_session_tickets on;
-ssl_dhparam /etc/ssl/certs/dhparam.pem;
-# NB our example ca does not support stapling, so this is commented.
-#ssl_stapling on;
-#ssl_stapling_verify on;
-#ssl_trusted_certificate /etc/ssl/certs/jenkins-ca.pem;
-#resolver 127.0.0.53 valid=30s;
-#resolver_timeout 5s;
 EOF
 rm -f /etc/nginx/sites-enabled/default
 cat >/etc/nginx/sites-available/$config_fqdn.conf <<EOF
 server {
   listen 80;
   server_name _;
-  return 301 https://$config_fqdn\$request_uri;
+  return 308 https://$config_fqdn\$request_uri;
 }
 
 server {
@@ -136,6 +128,7 @@ server {
 
   ssl_certificate /etc/ssl/private/$config_fqdn-crt.pem;
   ssl_certificate_key /etc/ssl/private/$config_fqdn-keypair.pem;
+  add_header Strict-Transport-Security "max-age=63072000; includeSubDomains" always;
 
   tcp_nodelay on;
   client_max_body_size 1G;
@@ -171,6 +164,7 @@ server {
 
   ssl_certificate /etc/ssl/private/$config_fqdn-crt.pem;
   ssl_certificate_key /etc/ssl/private/$config_fqdn-keypair.pem;
+  add_header Strict-Transport-Security "max-age=63072000; includeSubDomains" always;
 
   tcp_nodelay on;
   client_max_body_size 10G;
@@ -195,6 +189,7 @@ server {
 
   ssl_certificate /etc/ssl/private/$config_fqdn-crt.pem;
   ssl_certificate_key /etc/ssl/private/$config_fqdn-keypair.pem;
+  add_header Strict-Transport-Security "max-age=63072000; includeSubDomains" always;
 
   tcp_nodelay on;
   client_max_body_size 10G;
@@ -219,6 +214,7 @@ server {
 
   ssl_certificate /etc/ssl/private/$config_fqdn-crt.pem;
   ssl_certificate_key /etc/ssl/private/$config_fqdn-keypair.pem;
+  add_header Strict-Transport-Security "max-age=63072000; includeSubDomains" always;
 
   tcp_nodelay on;
   client_max_body_size 10G;
