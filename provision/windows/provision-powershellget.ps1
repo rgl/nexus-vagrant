@@ -10,6 +10,7 @@ Install-PackageProvider `
     -Force `
     | Format-List
 
+# see https://github.com/NuGet/NuGet.Client
 # see https://community.chocolatey.org/packages/nuget.commandline
 # renovate: datasource=nuget:chocolatey depName=nuget.commandline
 $nugetVersion = '8.0.0'
@@ -25,7 +26,7 @@ New-Item `
 
 # see https://www.powershellgallery.com/packages/PowerShellGet
 # renovate: datasource=nuget:powershellgallery depName=PowerShellGet
-$powerShellGetModuleVersion = '2.2.5'
+$powerShellGetModuleVersion = '2.2.6'
 Write-Host "Installing PowerShellGet $powerShellGetModuleVersion..."
 Install-Module `
     -Repository PSGallery `
