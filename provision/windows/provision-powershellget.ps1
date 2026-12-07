@@ -12,7 +12,7 @@ Install-PackageProvider `
 
 # see https://community.chocolatey.org/packages/nuget.commandline
 # renovate: datasource=nuget:chocolatey depName=nuget.commandline
-$nugetVersion = '7.9.0'
+$nugetVersion = '8.0.0'
 Write-Host "Installing nuget $nugetVersion and configuring PowerShellGet to use it..."
 choco install -y nuget.commandline --version $nugetVersion
 $psGetNugetPath = 'C:\ProgramData\Microsoft\Windows\PowerShell\PowerShellGet\NuGet.exe'
