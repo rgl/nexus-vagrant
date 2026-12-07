@@ -13,7 +13,7 @@ cd tmp/use-maven-repository-from-gradle
 # download and install gradle.
 # see https://gradle.org/releases/
 # renovate: datasource=github-releases depName=gradle/gradle
-gradle_version='9.7.1'
+gradle_version='9.9.3'
 if [ ! -f /opt/gradle/gradle-$gradle_version/bin/gradle ]; then
     apt-get install -y unzip
     wget -qO/tmp/gradle-$gradle_version-bin.zip https://services.gradle.org/distributions/gradle-$gradle_version-bin.zip
@@ -36,8 +36,8 @@ cat >settings.gradle <<'EOF'
 rootProject.name = 'gradle-greeter'
 EOF
 cat >build.gradle <<'EOF'
-// see https://docs.gradle.org/9.7.1/userguide/java_library_plugin.html
-// see https://docs.gradle.org/9.7.1/userguide/maven_plugin.html
+// see https://docs.gradle.org/9.9.3/userguide/java_library_plugin.html
+// see https://docs.gradle.org/9.9.3/userguide/maven_plugin.html
 
 plugins {
     id 'java-library'
@@ -106,8 +106,8 @@ EOF
 # renovate: datasource=maven depName=com.gradleup.shadow:shadow-gradle-plugin
 com_gradleup_shadow_version='9.6.1'
 cat >build.gradle <<EOF
-// see https://docs.gradle.org/9.7.1/userguide/java_plugin.html
-// see https://docs.gradle.org/9.7.1/userguide/application_plugin.html
+// see https://docs.gradle.org/9.9.3/userguide/java_plugin.html
+// see https://docs.gradle.org/9.9.3/userguide/application_plugin.html
 // see https://gradleup.com/shadow/
 // see https://github.com/GradleUp/shadow
 
