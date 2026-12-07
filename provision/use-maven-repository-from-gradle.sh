@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euxo pipefail
 
-nexus_domain=$(hostname --fqdn)
+source /vagrant/provision/common.sh
 
 rm -rf tmp/use-maven-repository-from-gradle
 mkdir -p tmp/use-maven-repository-from-gradle
@@ -16,6 +16,7 @@ cd tmp/use-maven-repository-from-gradle
 gradle_version='9.9.3'
 if [ ! -f /opt/gradle/gradle-$gradle_version/bin/gradle ]; then
     apt-get install -y unzip
+    nexus_wait_for_ready
     wget -qO/tmp/gradle-$gradle_version-bin.zip https://services.gradle.org/distributions/gradle-$gradle_version-bin.zip
     unzip -d /opt/gradle /tmp/gradle-$gradle_version-bin.zip
 fi

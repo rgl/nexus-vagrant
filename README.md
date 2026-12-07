@@ -45,7 +45,7 @@ Install Vagrant 2.4.6+.
 Launch the environment:
 
 ```bash
-time vagrant up --provider=libvirt --no-destroy-on-error --no-tty
+time vagrant up --provider=libvirt --no-destroy-on-error --no-tty 2>&1 | tee provision.log
 ```
 
 Access the [Nexus home page](https://nexus.example.com) and login as the `admin` user and password `password`.
@@ -156,7 +156,7 @@ You can also access the database cli shell as:
 sudo -i                               # switch to the root user.
 systemctl stop nexus                  # make sure nexus is not running while you use the database.
 su -s /bin/bash nexus                 # switch to the nexus user.
-nexus_home=/opt/nexus/nexus-3.96.1-01 # make sure you have the correct version here.
+nexus_home=/opt/nexus/nexus-3.99.0-15 # make sure you have the correct version here.
 nexus_data="$(realpath $nexus_home/../sonatype-work/nexus3)"
 install -d $nexus_data/../tmp
 rm -f $nexus_data/../tmp/h2-*.jar

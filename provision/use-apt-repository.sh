@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euxo pipefail
 
-nexus_domain=$(hostname --fqdn)
+source /vagrant/provision/common.sh
 
 rm -rf tmp/hello-world-debian-package
 cp -r /vagrant/hello-world-debian-package tmp
@@ -10,11 +10,18 @@ cd tmp/hello-world-debian-package
 #
 # test the apt repository.
 
-# create the hello-world package.
+# install the apt building tools.
 # see https://www.debian.org/doc/manuals/debmake-doc/ch04.en.html
 # see https://www.debian.org/doc/debian-policy/ch-source.html
 # see apt-get source dash
 apt-get install -y devscripts debmake debhelper dpkg-dev
+
+# wait for nexus to come up.
+# NB this is required because the previous apt-get install triggered a nexus
+#    service restart.
+nexus_wait_for_ready
+
+# create the hello-world package.
 pushd hello-world
 debuild -i -us -uc -b
 popd

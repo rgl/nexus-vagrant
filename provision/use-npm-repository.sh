@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euxo pipefail
 
-nexus_domain=$(hostname --fqdn)
+source /vagrant/provision/common.sh
 
 mkdir -p tmp/use-npm-repository && cd tmp/use-npm-repository
 
@@ -15,6 +15,7 @@ mkdir -p tmp/use-npm-repository && cd tmp/use-npm-repository
 # see https://github.com/nodesource/distributions#debinstall
 curl -sL --fail-with-body --show-error https://deb.nodesource.com/setup_26.x | bash
 apt-get install -y nodejs
+nexus_wait_for_ready
 node --version
 npm --version
 

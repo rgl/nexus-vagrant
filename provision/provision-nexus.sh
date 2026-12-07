@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euxo pipefail
 
-nexus_domain=$(hostname --fqdn)
+source /vagrant/provision/common.sh
 
 # use the local nexus user database.
 config_authentication='nexus'
@@ -12,7 +12,7 @@ config_authentication='nexus'
 
 # install java.
 # see https://help.sonatype.com/en/sonatype-nexus-repository-system-requirements.html#supported-java-versions
-apt-get install -y openjdk-21-jre-headless
+apt-get install -y openjdk-25-jre-headless
 apt-get install -y gnupg
 
 
@@ -35,12 +35,12 @@ pushd /opt/nexus
 # see https://help.sonatype.com/en/download-archives---repository-manager-3.html
 # see https://help.sonatype.com/en/release-notes.html
 # see https://help.sonatype.com/en/sonatype-nexus-repository.html
-nexus_version=3.96.1-01
+nexus_version=3.99.0-15
 nexus_home=/opt/nexus/nexus-$nexus_version
 nexus_tarball=nexus-$nexus_version-linux-x86_64.tar.gz
 nexus_download_url=https://download.sonatype.com/nexus/3/$nexus_tarball
 wget -q $nexus_download_url
-tar xf $nexus_tarball # NB this creates the $nexus_home (e.g. nexus-3.96.1-01) and sonatype-work directories.
+tar xf $nexus_tarball # NB this creates the $nexus_home (e.g. nexus-3.99.0-15) and sonatype-work directories.
 rm $nexus_tarball
 sed -i -E 's,#!.+,#!/usr/bin/bash,g' "$nexus_home/bin/nexus"
 install -d -o nexus -g nexus -m 700 .java # java preferences are saved here (the default java.util.prefs.userRoot preference).
@@ -61,6 +61,7 @@ nexus.security.randompassword=false
 # see https://issues.sonatype.org/browse/NEXUS-23205
 # see Scripting Nexus Repository Manager 3 at https://support.sonatype.com/hc/en-us/articles/360045220393
 nexus.scripts.allowCreation=true
+nexus.scripts.allowExecution=true
 
 # enable the database console.
 # see https://support.sonatype.com/hc/en-us/articles/213467158-How-to-reset-a-forgotten-admin-password-in-Sonatype-Nexus-Repository-3#DatabaseConsoleforh2Database
@@ -106,7 +107,7 @@ apt-get install -y --no-install-recommends httpie
 apt-get install -y --no-install-recommends jq
 
 # wait for nexus to come up.
-bash -c "while [[ \"\$(wget -qO- https://$nexus_domain/service/extdirect/poll/rapture_State_get | jq -r .data.data.status.value.edition)\" != 'COMMUNITY' ]]; do sleep 5; done"
+nexus_wait_for_ready
 
 # print the version using the API.
 wget -qO- https://$nexus_domain/service/extdirect/poll/rapture_State_get | jq --raw-output .data.data.uiSettings.value.title

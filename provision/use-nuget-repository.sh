@@ -1,12 +1,13 @@
 #!/bin/bash
 set -euxo pipefail
 
-nexus_domain=$(hostname --fqdn)
+source /vagrant/provision/common.sh
 
 # see the requests made when using https://nexus.example.com/#user/nugetapitoken UI.
 function get-jenkins-nuget-api-key {
   local username='jenkins'
   local password='password'
+  nexus_wait_for_ready
   local user_token=$(http \
     -a "$username:$password" \
     --ignore-stdin \

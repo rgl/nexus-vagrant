@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euxo pipefail
 
-nexus_domain=$(hostname --fqdn)
+source /vagrant/provision/common.sh
 
 rm -rf tmp/hello-world-pypi-package
 install -d tmp
@@ -10,6 +10,7 @@ cd tmp/hello-world-pypi-package
 
 # create the venv.
 apt-get install -y python3-venv
+nexus_wait_for_ready
 rm -rf .venv
 python3 -m venv .venv
 set +x && source .venv/bin/activate && set -x

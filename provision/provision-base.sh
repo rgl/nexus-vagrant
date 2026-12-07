@@ -135,6 +135,7 @@ server {
   proxy_send_timeout 120;
   proxy_read_timeout 300;
   proxy_buffering off;
+  proxy_request_buffering off;
 
   location /h2-console/ {
     proxy_http_version 1.1;
@@ -143,11 +144,6 @@ server {
   }
 
   location / {
-    root /opt/nexus/public;
-    try_files \$uri @nexus;
-  }
-
-  location @nexus {
     proxy_set_header X-Forwarded-Proto \$scheme;
     proxy_set_header Host \$host;
     proxy_set_header X-Forwarded-Host \$host;
@@ -171,6 +167,7 @@ server {
   proxy_send_timeout 120;
   proxy_read_timeout 300;
   proxy_buffering off;
+  proxy_request_buffering off;
   proxy_set_header X-Forwarded-Proto \$scheme;
   proxy_set_header Host \$host;
   proxy_set_header X-Forwarded-Host \$host;

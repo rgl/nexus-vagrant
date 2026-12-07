@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euxo pipefail
 
-nexus_domain=$(hostname --fqdn)
+source /vagrant/provision/common.sh
 
 rm -rf tmp/use-maven-repository-from-mvn
 mkdir -p tmp/use-maven-repository-from-mvn
@@ -12,8 +12,9 @@ cd tmp/use-maven-repository-from-mvn
 
 # install maven and the java development kit.
 sudo apt-get install -y maven
-sudo apt-get install -y openjdk-21-jdk-headless
+sudo apt-get install -y openjdk-25-jdk-headless
 sudo apt-get install -y xmlstarlet
+nexus_wait_for_ready
 
 # setup the user maven configuration to use nexus as a mirror the
 # official maven repository.
@@ -72,7 +73,7 @@ mvn \
   -DartifactId=example-helloworld \
   -DarchetypeArtifactId=maven-archetype-quickstart \
   -DarchetypeVersion=1.5 \
-  -DjavaCompilerVersion=21
+  -DjavaCompilerVersion=25
 
 # test publishing a package.
 pushd example-helloworld
