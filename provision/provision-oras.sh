@@ -3,7 +3,7 @@ set -euxo pipefail
 
 # see https://github.com/oras-project/oras/releases
 # renovate: datasource=github-releases depName=oras-project/oras
-version='1.3.4'
+version='1.4.0'
 
 # download and install.
 url="https://github.com/oras-project/oras/releases/download/v${version}/oras_${version}_linux_amd64.tar.gz"
